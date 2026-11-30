@@ -15,8 +15,8 @@ export function initializeAnalytics() {
   if (!measurementId || initialized || typeof window === 'undefined') return
 
   window.dataLayer = window.dataLayer ?? []
-  window.gtag = function gtag(...args: unknown[]) {
-    window.dataLayer?.push(args)
+  window.gtag = function gtag() {
+    window.dataLayer?.push(arguments)
   }
   window.gtag('js', new Date())
   // React Router の画面遷移を別途送るため、自動 page_view は止める。
@@ -44,3 +44,4 @@ export function trackAnalyticsEvent(name: string, parameters: Record<string, str
   initializeAnalytics()
   window.gtag?.('event', name, parameters)
 }
+
