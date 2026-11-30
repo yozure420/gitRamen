@@ -16,6 +16,8 @@ export function initializeAnalytics() {
 
   window.dataLayer = window.dataLayer ?? []
   window.gtag = function gtag() {
+    // Google公式のキュー形式を保つため、配列になるrest引数を使わない。
+    // eslint-disable-next-line prefer-rest-params
     window.dataLayer?.push(arguments)
   }
   window.gtag('js', new Date())
